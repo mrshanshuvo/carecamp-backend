@@ -2,7 +2,6 @@ import js from '@eslint/js';
 import globals from 'globals';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginPrettier from 'eslint-plugin-prettier';
-
 export default [
   js.configs.recommended,
   eslintConfigPrettier,
