@@ -9,11 +9,15 @@ try {
   // Ignore DNS setServers error if not supported in environment
 }
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.ezlz7xu.mongodb.net/medicalDB?retryWrites=true&w=majority&appName=Cluster0`;
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function connectDB() {
+  if (!MONGODB_URI) {
+    throw new Error(
+      'Missing required MONGODB_URI environment variable. Configure MONGODB_URI in your .env file.'
+    );
+  }
+
   if (mongoose.connection.readyState === 1) {
     logger.info('MongoDB already connected.');
     return;
